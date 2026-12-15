@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — A Spot-the-Difference Voyage</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div class="hud-left">
+      <div id="game-title">Twin Lanterns</div>
+      <div id="scene-name">Harbor at Dawn</div>
+    </div>
+    <div id="remaining-box" aria-live="polite">
+      <span id="remaining-count">7</span>
+      <span id="remaining-label">DIFFERENCES<br>LEFT</span>
+    </div>
+    <div class="hud-stats">
+      <div class="stat"><span class="stat-label">SCORE</span><span id="score">0</span></div>
+      <div class="stat"><span class="stat-label">COMBO</span><span id="combo">×1</span></div>
+      <div class="stat"><span class="stat-label">HEARTS</span><span id="hearts">♥♥♥♥♥</span></div>
+      <div class="stat"><span class="stat-label">TIME</span><span id="clock">2:30</span></div>
+    </div>
+    <div class="hud-buttons">
+      <button id="btn-hint" type="button">Hint (H) · 3</button>
+      <button id="btn-pause" type="button">Pause (P)</button>
+      <button id="btn-mute" type="button">Sound (M)</button>
+    </div>
+  </header>
+  <div id="timer-track"><div id="timer-bar"></div></div>
+  <div id="pips" aria-hidden="true"></div>
+  <section id="board-wrap">
+    <canvas id="board" width="1240" height="560"></canvas>
+    <div id="overlay"></div>
+  </section>
+  <footer id="controls-bar">
+    <span><b>Click</b> either picture to mark a difference</span>
+    <span><b>←↑↓→ / WASD</b> move crosshair</span>
+    <span><b>Enter</b> mark</span>
+    <span><b>Tab</b> switch picture</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span><b>R</b> restart</span>
+    <span><b>M</b> mute</span>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

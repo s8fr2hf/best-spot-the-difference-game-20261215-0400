@@ -1,0 +1,102 @@
+/* Twin Lanterns — warm storybook chrome around two framed canvas plates. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { min-height: 100%; }
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(1100px 520px at 50% -120px, #4a2c4d 0%, #2b1d3a 46%, #1a1226 100%);
+  color: #f6e8cf;
+  display: flex; justify-content: center; align-items: flex-start;
+  padding: 10px 12px 14px;
+}
+#stage { width: 1264px; max-width: 100%; }
+#hud {
+  display: flex; align-items: center; gap: 18px;
+  background: linear-gradient(180deg, #3d2547, #2e1b38);
+  border: 2px solid #c9973f; border-radius: 14px;
+  padding: 8px 16px; box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,150,.25);
+}
+.hud-left { min-width: 210px; }
+#game-title { font-size: 30px; font-weight: bold; letter-spacing: .5px; color: #ffd98a; line-height: 1.05; }
+#scene-name { font-size: 16px; font-style: italic; color: #e8cfa0; }
+#remaining-box {
+  display: flex; align-items: center; gap: 10px;
+  background: #f6e8cf; color: #43264a; border: 3px solid #c9973f;
+  border-radius: 12px; padding: 2px 16px 2px 12px;
+  box-shadow: 0 0 18px rgba(255,190,80,.35);
+}
+#remaining-count { font-size: 52px; font-weight: bold; line-height: 1; color: #b33a3a; }
+#remaining-label { font-size: 14px; font-weight: bold; letter-spacing: 1.5px; line-height: 1.15; }
+.hud-stats { display: flex; gap: 20px; margin-left: auto; }
+.stat { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
+.stat-label { font-size: 11px; letter-spacing: 2px; color: #cdb287; }
+.stat span:last-child { font-size: 26px; font-weight: bold; color: #fff3da; line-height: 1.1; }
+#hearts { color: #ff7d8a; letter-spacing: 2px; font-size: 22px; }
+#clock.low { color: #ff6b6b; }
+.hud-buttons { display: flex; flex-direction: column; gap: 5px; }
+.hud-buttons button, .overlay-card button {
+  font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer;
+  color: #43264a; background: linear-gradient(180deg, #ffe3a3, #f2c063);
+  border: 2px solid #a97a2c; border-radius: 9px; padding: 5px 14px;
+  box-shadow: 0 2px 0 #a97a2c;
+}
+.hud-buttons button:hover, .overlay-card button:hover { filter: brightness(1.07); }
+.hud-buttons button:active, .overlay-card button:active { transform: translateY(2px); box-shadow: none; }
+.hud-buttons button:disabled { opacity: .45; cursor: default; transform: none; }
+#timer-track {
+  height: 14px; margin: 8px 2px 0; border-radius: 7px; overflow: hidden;
+  background: #241631; border: 1px solid #6d4a7a;
+}
+#timer-bar {
+  height: 100%; width: 100%; border-radius: 7px;
+  background: linear-gradient(90deg, #7fc96b, #b8e06e);
+  transition: width .2s linear;
+}
+#timer-bar.warn { background: linear-gradient(90deg, #e8a33d, #f2c063); }
+#timer-bar.danger { background: linear-gradient(90deg, #d64545, #ff7d5c); }
+#pips { display: flex; gap: 7px; justify-content: center; padding: 7px 0 2px; min-height: 24px; }
+.pip {
+  width: 17px; height: 17px; border-radius: 50%;
+  border: 2px solid #c9973f; background: #2e1b38;
+}
+.pip.found { background: radial-gradient(circle at 35% 35%, #ffe9b0, #e8a33d); box-shadow: 0 0 8px rgba(255,190,80,.8); }
+#board-wrap { position: relative; }
+#board {
+  display: block; width: 100%; height: auto; border-radius: 10px;
+  cursor: crosshair; touch-action: manipulation;
+}
+#overlay {
+  position: absolute; inset: 0; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(24, 13, 34, .55); border-radius: 10px; z-index: 5;
+}
+#overlay.show { display: flex; }
+.overlay-card {
+  text-align: center; max-width: 880px; width: 92%;
+  background: linear-gradient(180deg, #fdf3dc, #f3dfb8);
+  color: #43264a; border: 3px solid #c9973f; border-radius: 18px;
+  padding: 26px 36px 24px; box-shadow: 0 18px 50px rgba(0,0,0,.55);
+}
+.overlay-card h1 { font-size: 54px; color: #7a2e4d; letter-spacing: .5px; }
+.overlay-card h2 { font-size: 40px; color: #7a2e4d; }
+.overlay-card .tagline { font-size: 19px; font-style: italic; margin: 6px 0 14px; color: #6b4a35; }
+.overlay-card p { font-size: 17px; line-height: 1.45; }
+.overlay-card .stars { font-size: 52px; letter-spacing: 10px; color: #e8a33d; text-shadow: 0 2px 0 #a97a2c; }
+.overlay-card .stars .dim { color: #d8c49a; text-shadow: none; }
+.overlay-card .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+.overlay-card button.big { font-size: 20px; padding: 10px 26px; }
+.scene-grid { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+.scene-card {
+  width: 116px; padding: 10px 6px 8px; border-radius: 12px; cursor: pointer;
+  background: #fff8e8; border: 2px solid #c9973f; color: #43264a; font-family: inherit;
+}
+.scene-card:hover:not(:disabled) { background: #ffeec4; }
+.scene-card:disabled { opacity: .45; cursor: default; }
+.scene-card .num { font-size: 13px; letter-spacing: 2px; color: #a97a2c; font-weight: bold; }
+.scene-card .name { font-size: 16px; font-weight: bold; line-height: 1.2; min-height: 38px; }
+.scene-card .meta { font-size: 13px; color: #6b4a35; }
+#controls-bar {
+  display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;
+  padding: 9px 4px 0; font-size: 14.5px; color: #d9c49c;
+}
+#controls-bar b { color: #ffd98a; }
